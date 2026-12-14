@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cl8pgelb12hjl"]
+
+[ext_resource type="Script" uid="uid://bj16lasrdy0tt" path="res://Scripts/Objects/unitBehaviors/attack_behavior.gd" id="1_pdg3s"]
+
+[node name="attackBehavior" type="Node2D" unique_id=422639100]
+script = ExtResource("1_pdg3s")
+
+[node name="tbaTime" type="Timer" parent="." unique_id=1897360280]
+one_shot = true
+
+[connection signal="timeout" from="tbaTime" to="." method="_on_tba_time_timeout"]

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cxjwbgvfjldvl"]
+
+[ext_resource type="PackedScene" uid="uid://fjd8t8ii82wt" path="res://Scenes/Objects/Enemies/00_EnemyBasic.tscn" id="2_ab0iv"]
+[ext_resource type="PackedScene" uid="uid://cd8agjfhfsd5g" path="res://Scenes/Objects/collectible.tscn" id="3_3rtlf"]
+[ext_resource type="PackedScene" uid="uid://bts1agm7nnmaj" path="res://Scenes/UI/player_hud.tscn" id="3_vuy0i"]
+
+[node name="TestWorld" type="Node2D" unique_id=661241748]
+
+[node name="templateEnemy2" parent="." unique_id=1737113910 instance=ExtResource("2_ab0iv")]
+position = Vector2(1744, 333)
+
+[node name="templateEnemy" parent="." unique_id=940148317 instance=ExtResource("2_ab0iv")]
+position = Vector2(1628, 666)
+lane = 2
+
+[node name="templateEnemy3" parent="." unique_id=1484459098 instance=ExtResource("2_ab0iv")]
+position = Vector2(1784, 999)
+lane = 3
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1382278215]
+position = Vector2(960, 540)
+
+[node name="playerViewport" type="CanvasLayer" parent="." unique_id=1273442124]
+
+[node name="playerHUD" parent="playerViewport" unique_id=636541748 instance=ExtResource("3_vuy0i")]
+
+[node name="collectible" parent="." unique_id=1333065151 instance=ExtResource("3_3rtlf")]
+position = Vector2(1164, 554)

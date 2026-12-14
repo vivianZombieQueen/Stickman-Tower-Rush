@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dxapvu4v2josg"]
+
+[ext_resource type="Texture2D" uid="uid://i78hhkmfv06e" path="res://Graphics/Sprites/Enemies/EnemyBasic.png" id="1_2vd37"]
+[ext_resource type="Script" uid="uid://4oxy5glq74ri" path="res://Scripts/Objects/preview_enemy.gd" id="1_jw8hs"]
+
+[node name="Preview Enemy" type="Sprite2D" unique_id=654455386]
+self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("1_2vd37")
+offset = Vector2(0, -150)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(306, 0, 132, 300)
+script = ExtResource("1_jw8hs")

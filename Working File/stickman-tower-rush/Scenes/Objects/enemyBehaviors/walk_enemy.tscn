@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b430bbwg4uxfu"]
+
+[ext_resource type="Script" uid="uid://cwrongddds8q1" path="res://Scripts/Objects/enemyBehaviors/walk_enemy.gd" id="1_8s4lt"]
+
+[node name="walkEnemyBehavior" type="Node2D"]
+script = ExtResource("1_8s4lt")

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://rm28skhp0jjo"]
+
+[ext_resource type="PackedScene" uid="uid://c1c8sw8mx2ene" path="res://Scenes/UI/level_button.tscn" id="1_r8jtq"]
+
+[node name="World Map" type="Node2D" unique_id=1360132204]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1767411671]
+anchor_mode = 0
+
+[node name="level_button" parent="." unique_id=1878826349 instance=ExtResource("1_r8jtq")]
+offset_left = 127.0
+offset_top = 800.0
+offset_right = 386.0
+offset_bottom = 971.0

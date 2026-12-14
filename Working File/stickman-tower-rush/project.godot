@@ -1,0 +1,71 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
+[application]
+
+config/name="Stickman Tower Rush"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+LevelData="*uid://djnahrhx62165"
+GlobalLoad="*uid://dyrd07ksuo6j6"
+BattleData="*uid://f51efuhn5127"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/mode=2
+
+[editor]
+
+movie_writer/movie_file="C:/Users/drake/Documents/Stickman Tower Rush/Working File/stickman-tower-rush/Previews/preview.avi"
+
+[file_customization]
+
+folder_colors={
+"res://Global Scripts/": "blue",
+"res://Graphics/": "red",
+"res://Previews/": "gray",
+"res://Scenes/": "orange",
+"res://Scripts/": "yellow"
+}
+
+[input]
+
+summonUnit={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":0,"position":Vector2(0, 0),"global_position":Vector2(0, 0),"factor":1.0,"button_index":1,"canceled":false,"pressed":false,"double_click":false,"script":null)
+]
+}
+
+[layer_names]
+
+2d_physics/layer_1="playerUnitCollision"
+2d_physics/layer_2="playerUnitDetection"
+2d_physics/layer_3="playerProjectile"
+2d_physics/layer_4="enemyUnitCollision"
+2d_physics/layer_5="enemyUnitDetection"
+2d_physics/layer_6="enemyProjectile"
+2d_physics/layer_7="playerUnitAttack"
+2d_physics/layer_8="enemyUnitAttack"
+2d_physics/layer_9="dead"
+2d_physics/layer_10="collectible"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

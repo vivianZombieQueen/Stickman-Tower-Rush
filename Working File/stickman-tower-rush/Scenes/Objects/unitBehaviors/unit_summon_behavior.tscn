@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ddgxabw1q33vu"]
+
+[ext_resource type="Script" uid="uid://dpb2yfav2wm32" path="res://Scripts/Objects/unitBehaviors/unit_summon_behavior.gd" id="1_o508s"]
+
+[node name="summonBehavior" type="Node2D" unique_id=1231579549]
+script = ExtResource("1_o508s")
+
+[node name="waitTime" type="Timer" parent="." unique_id=1668131163]
+one_shot = true
+
+[node name="summonDelayTime" type="Timer" parent="." unique_id=126428885]
+one_shot = true
+
+[connection signal="timeout" from="waitTime" to="." method="_on_wait_time_timeout"]
+[connection signal="timeout" from="summonDelayTime" to="." method="_on_summon_delay_time_timeout"]

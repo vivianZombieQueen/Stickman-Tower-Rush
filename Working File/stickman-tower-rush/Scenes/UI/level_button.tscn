@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c1c8sw8mx2ene"]
+
+[ext_resource type="Texture2D" uid="uid://bxwdisuctdebb" path="res://Graphics/Sprites/UI/Level Buttons/buttonUnlocked.png" id="1_j7lvc"]
+[ext_resource type="Texture2D" uid="uid://2wgr3y0ilre1" path="res://Graphics/Sprites/UI/Level Buttons/buttonUnlockedPressed.png" id="2_icd4v"]
+[ext_resource type="Texture2D" uid="uid://dixcadm37p6wr" path="res://Graphics/Sprites/UI/Level Buttons/buttonDisabled.png" id="3_s1d3e"]
+[ext_resource type="Script" uid="uid://brh5jcfyk48xg" path="res://Scripts/Objects/UI/level_button.gd" id="4_icd4v"]
+
+[node name="level_button" type="TextureButton" unique_id=1878826349]
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("1_j7lvc")
+texture_pressed = ExtResource("2_icd4v")
+texture_disabled = ExtResource("3_s1d3e")
+script = ExtResource("4_icd4v")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

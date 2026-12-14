@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ld05bdqfb05d"]
+
+[ext_resource type="Script" uid="uid://c52ujsw2pvi0c" path="res://Scripts/Objects/unitBehaviors/walk_behavior.gd" id="1_6qn01"]
+
+[node name="walkBehavior" type="Node2D" unique_id=1656656349]
+script = ExtResource("1_6qn01")

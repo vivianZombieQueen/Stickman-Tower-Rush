@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://cxjwbgvfjldvl"]
+
+[ext_resource type="Script" uid="uid://cl5vu3b2ybg0r" path="res://Scripts/Main Scenes/level.gd" id="1_ttti4"]
+[ext_resource type="Texture2D" uid="uid://d0g6cpp53boi1" path="res://icon.svg" id="3_ttti4"]
+[ext_resource type="PackedScene" uid="uid://bts1agm7nnmaj" path="res://Scenes/UI/player_hud.tscn" id="3_wp7p3"]
+
+[sub_resource type="Animation" id="Animation_xphc8"]
+resource_name = "Level Intro End"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera2D:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2100, 540), Vector2(960, 540)]
+}
+
+[sub_resource type="Animation" id="Animation_dpow5"]
+resource_name = "Level Intro Start"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera2D:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(960, 540), Vector2(960, 540), Vector2(2100, 540)]
+}
+
+[sub_resource type="Animation" id="Animation_ttti4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(960, 540)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ttti4"]
+_data = {
+&"Level Intro End": SubResource("Animation_xphc8"),
+&"Level Intro Start": SubResource("Animation_dpow5"),
+&"RESET": SubResource("Animation_ttti4")
+}
+
+[node name="Level" type="Node2D" unique_id=661241748]
+script = ExtResource("1_ttti4")
+
+[node name="Intro Pause Timer" type="Timer" parent="." unique_id=1614172988]
+wait_time = 3.0
+one_shot = true
+
+[node name="Wave Countdown" type="Timer" parent="." unique_id=1456069806]
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1382278215]
+position = Vector2(960, 540)
+
+[node name="Camera Move Animation" type="AnimationPlayer" parent="." unique_id=655477103]
+libraries/ = SubResource("AnimationLibrary_ttti4")
+
+[node name="playerViewport" type="CanvasLayer" parent="." unique_id=1273442124]
+
+[node name="playerHUD" parent="playerViewport" unique_id=636541748 instance=ExtResource("3_wp7p3")]
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1462737017]
+position = Vector2(2282, 899)
+scale = Vector2(9.716558, 9.716558)
+texture = ExtResource("3_ttti4")
+
+[connection signal="timeout" from="Intro Pause Timer" to="." method="_on_intro_pause_timer_timeout"]
+[connection signal="timeout" from="Wave Countdown" to="." method="_on_wave_countdown_timeout"]
+[connection signal="animation_finished" from="Camera Move Animation" to="." method="_on_camera_move_animation_animation_finished"]

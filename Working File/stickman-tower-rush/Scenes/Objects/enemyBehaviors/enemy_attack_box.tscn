@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://fj3iue1quiu2"]
+
+[ext_resource type="Script" uid="uid://bv5v7pewdvqeg" path="res://Scripts/Objects/unitBehaviors/unit_hurt_box.gd" id="1_r0ktd"]
+
+[node name="attackHurtBox" type="Area2D"]
+collision_layer = 128
+script = ExtResource("1_r0ktd")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

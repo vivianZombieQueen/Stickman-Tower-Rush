@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bts1agm7nnmaj"]
+
+[ext_resource type="Script" uid="uid://hhl5wttbevxn" path="res://Scripts/Objects/UI/player_hud.gd" id="1_52770"]
+[ext_resource type="Theme" uid="uid://nhm2nha701ht" path="res://Themes/unit_selector.tres" id="1_y31ga"]
+[ext_resource type="Texture2D" uid="uid://ci74u02xlvswe" path="res://Graphics/Sprites/UI/energyHolder.png" id="3_jh2mb"]
+[ext_resource type="Theme" uid="uid://c2fyfvb0anwrd" path="res://Themes/energy_counter.tres" id="4_ttxwg"]
+
+[node name="playerHUD" type="Control" unique_id=636541748]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_52770")
+
+[node name="slotContainerHorizontal" type="HBoxContainer" parent="." unique_id=327488962]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 37.0
+offset_top = -137.0
+offset_right = 1869.0
+offset_bottom = -29.0
+grow_vertical = 0
+layout_direction = 2
+theme = ExtResource("1_y31ga")
+
+[node name="energyCountText" type="RichTextLabel" parent="." unique_id=1823143166]
+layout_mode = 1
+offset_left = 175.0
+offset_top = 26.0
+offset_right = 461.0
+offset_bottom = 197.0
+theme = ExtResource("4_ttxwg")
+text = "9999"
+fit_content = true
+autowrap_mode = 0
+
+[node name="energyImage" type="TextureRect" parent="." unique_id=854090008]
+layout_mode = 1
+offset_right = 175.0
+offset_bottom = 219.0
+pivot_offset = Vector2(87, 109)
+texture = ExtResource("3_jh2mb")
+
+[node name="energyGainTimer" type="Timer" parent="." unique_id=1383526572]
+
+[connection signal="timeout" from="energyGainTimer" to="." method="_on_energy_gain_timer_timeout"]

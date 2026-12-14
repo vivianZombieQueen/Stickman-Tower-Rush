@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://3hu6htocjfgl"]
+
+[ext_resource type="Script" uid="uid://bbw7bq3gld463" path="res://Scripts/Objects/enemyBehaviors/attack_enemy.gd" id="1_xlpwd"]
+
+[node name="attackEnemyBehavior" type="Node2D"]
+script = ExtResource("1_xlpwd")
+
+[node name="tbaTime" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="tbaTime" to="." method="_on_tba_time_timeout"]
